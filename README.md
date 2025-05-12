@@ -1,5 +1,5 @@
 ---
-title: Gradio Chatbot
+title: HuggingfaceAgentCourse
 emoji: 💬
 colorFrom: yellow
 colorTo: purple
