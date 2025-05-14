@@ -1,7 +1,23 @@
 from datasets import load_dataset
 from datasets.dataset_dict import DatasetDict
 from typing import Literal
+from pathlib import Path
 import pandas as pd
+
+'''
+Tipologie di file in GAIA:
+['xml', 'jpg', 'pdf', 'xlsx', 'png', 'm4a', 'docx', 'pptx', 'txt', 'csv', 'mp3', 'MOV', 'json']
+
+Conto fatto su tutti i file di GAIA:
+>>> lvl_1
+{'jpg': 3, 'xlsx': 5, 'png': 2, 'pdf': 3, 'docx': 1, 'txt': 5, 'csv': 3, 'mp3': 2, 'json': 1}
+>>> lvl_2
+{'xml': 1, 'pdf': 7, 'xlsx': 11, 'png': 4, 'm4a': 1, 'pptx': 1, 'txt': 5, 'mp3': 2}
+>>> lvl_3
+{'xml': 1, 'jpg': 2, 'pdf': 2, 'png': 4, 'txt': 2, 'csv': 2, 'MOV': 1}
+
+
+'''
 
 AVAILABLE_SETS = ['2023_all', '2023_level1', '2023_level2', '2023_level3']
 SPLITS = ["test", "validation"]
@@ -11,6 +27,10 @@ class GAIA:
         self._dset_string = dset_string
         self._split = split
         self._dataset : pd.DataFrame = self.get_loader(self._dset_string, self._split).to_pandas()
+        self._add_filetype()
+        
+    def _add_filetype(self):
+        self._dataset["FileType"] = self._dataset["file_name"].apply(lambda x: None if not x else Path(x).suffix[1:])
 
     @property
     def dataset(self):
@@ -24,6 +44,7 @@ class GAIA:
     def dset_string(self, value: str):
         self._dset_string = value
         self._dataset = self.get_loader(self._dset_string, self._split).to_pandas()
+        self._add_filetype()
 
     @property
     def split(self):
@@ -33,6 +54,7 @@ class GAIA:
     def split(self, value: str):
         self._split = value
         self._dataset = self.get_loader(self._dset_string, self._split).to_pandas()
+        self._add_filetype()
     
     def __iter__(self) -> tuple[int, pd.Series]:
         for row_idx, row in self._dataset.iterrows():
@@ -61,6 +83,12 @@ class GAIA:
 
 def visualize_with_streamlit():
     import streamlit as st
+    st.set_page_config(
+        page_title="GAIA Dataset Viewer",
+        page_icon=":bar_chart:",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
     st.title("GAIA Dataset Viewer")
     st.write("This is a simple Streamlit app to visualize the GAIA dataset.")
     
