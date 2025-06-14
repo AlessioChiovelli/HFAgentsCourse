@@ -2,10 +2,10 @@ from langchain_core.tools import tool
 
 @tool
 def reverse_words(text: str) -> str:
-    """Reverse the input text.
-    This function takes a string input and returns the reversed version of it.
-    It raises a ValueError if the input string is empty.
-    This tool might be useful in enigmas where the input query seems illogical and unreadable.
     """
-    if not text:raise ValueError("Il testo non può essere vuoto.")
+    Reverses the input word. For example, "hello" becomes "olleh".
+    This tool might be useful in enigmas or puzzles where the input query seems illogical and unreadable.
+    To use this tool, you need to provide a word with at least a character, otherwise it will raise an error.
+    """
+    if not text:raise ValueError("Cannot .")
     return text[::-1]
