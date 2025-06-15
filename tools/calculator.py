@@ -3,22 +3,22 @@ import math
 import numexpr as ne
 from langchain_core.tools import tool, Tool
 
-@tool("Math Sum", return_direct=True)
+@tool("MathSum", return_direct=True)
 def sum(a: float, b: float) -> float:
-    """Returns the sum of two numbers (a + b)."""
+    """Returns the sum of two numbers (a + b)"""
     return a + b
 
-@tool("Math Subtraction", return_direct=True)
+@tool("MathSubtraction", return_direct=True)
 def sub(a: float, b: float) -> float:
-    """Returns the difference between two numbers (a - b)."""
+    """Returns the difference between two numbers (a - b)"""
     return a - b
 
-@tool("Math Multiplication", return_direct=True)
+@tool("MathMultiplication", return_direct=True)
 def multiply(a: float, b: float) -> float:
-    """Returns the product of two numbers (a * b)."""
+    """Returns the product of two numbers (a * b)"""
     return a * b
 
-@tool("Math Division", return_direct=True)
+@tool("MathDivision", return_direct=True)
 def divide(a: float, b: float) -> float:
     """Returns the division between two numbers (a / b). Keep in mind that division by zero is not allowed."""
     if b == 0:
@@ -37,17 +37,16 @@ def calculator(expression: str) -> str:
 calculator_tool = Tool(
     name="Calculator",
     func=calculator, 
-    description=(
-        "A tool that handles complex mathematical expressions written in python syntax"
-        "Use this tool only for hardest mathematical tasks if the straightforward tools are not enough"
-        """
-        When using this tool, you need to handle the expression following the mathematical order of the operations.
-        You NEED to use parentheses to group operations.
-        Keep in mind that the ** is used for the power operator
-        E.G:
-            37593 * 67 is a multiplication
-            (37593**2) is a power operation
-            (37593**(1/2)) is a square root
-        """
-    ),
+    description="""
+A tool that handles complex mathematical expressions written in python syntax.
+Use this tool only for hardest mathematical tasks if the straightforward tools are not enough.
+
+When using this tool, you need to handle the expression following the mathematical order of the operations.
+You NEED to use parentheses to group operations.
+Keep in mind that the ** is used for the power operator.
+E.G:
+    37593 * 67 is a multiplication
+    (37593**2) is a power operation
+    (37593**(1/2)) is a square root
+""",
 )
