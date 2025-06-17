@@ -34,8 +34,7 @@ class AgentGraph:
     def __init__(self, model_string: str = "gpt-4.1-nano", tools : list = AGENT_TOOLS, **kwargs):
         self._tools = tools
         tool_node = ToolNode(self._tools)
-        self._model : BaseChatModel = init_chat_model(model_string)
-        self._model.bind_tools(self._tools)
+        self._model = init_chat_model(model_string).bind_tools(self._tools)
         # Define a new graph
         workflow = StateGraph(State)
         workflow.add_node("agent", self.call_model)

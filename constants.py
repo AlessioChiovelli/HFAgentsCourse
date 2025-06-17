@@ -2,7 +2,7 @@ from datetime import datetime
 from dotenv import load_dotenv
 import os
 
-from tools import calculator_tool, sum, sub, multiply, divide, reverse_words
+from tools import calculator_tool, sum, sub, multiply, divide, reverse_words, describe_image_tool, extract_text_from_image
 
 load_dotenv('.env')
 
@@ -25,8 +25,9 @@ answer with the most recent information you have (you NEED to use your search to
 
 AGENT_TOOLS = [
     calculator_tool, 
-    sum, sub, multiply, divide, reverse_words
+    sum, sub, multiply, divide, reverse_words,
     # google_search_tool, 
+    describe_image_tool, extract_text_from_image
 ]
 
 LANGFUSE_API_KEY = os.getenv("LANGFUSE_API_KEY")
