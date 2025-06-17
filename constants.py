@@ -2,7 +2,7 @@ from datetime import datetime
 from dotenv import load_dotenv
 import os
 
-from tools import calculator_tool, sum, sub, multiply, divide, reverse_words
+from tools import calculator_tool, sum, sub, multiply, divide, reverse_words, tavily_search_tool, google_serper_web_search
 
 load_dotenv('.env')
 
@@ -24,9 +24,11 @@ answer with the most recent information you have (you NEED to use your search to
 """
 
 AGENT_TOOLS = [
+    # math tools
     calculator_tool, 
-    sum, sub, multiply, divide, reverse_words
-    # google_search_tool, 
+    sum, sub, multiply, divide, reverse_words,
+    # search tools
+    tavily_search_tool, google_serper_web_search 
 ]
 
 LANGFUSE_API_KEY = os.getenv("LANGFUSE_API_KEY")

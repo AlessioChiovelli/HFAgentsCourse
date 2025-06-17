@@ -6,6 +6,7 @@ from langgraph.graph.message import add_messages
 from typing import Annotated, Literal, TypedDict
 from langchain_core.language_models import BaseLanguageModel
 from langfuse import Langfuse
+import base64
 # from pprint import pprint
 # from datetime import datetime
 
@@ -31,11 +32,10 @@ langfuse = Langfuse(
 
 class AgentGraph:
 
-    def __init__(self, model_string: str = "gpt-4.1-nano", tools : list = AGENT_TOOLS, **kwargs):
+    def __init__(self, model_string: str = "gpt-4.1", tools : list = AGENT_TOOLS, **kwargs):
         self._tools = tools
         tool_node = ToolNode(self._tools)
-        self._model : BaseChatModel = init_chat_model(model_string)
-        self._model.bind_tools(self._tools)
+        self._model = init_chat_model(model_string).bind_tools(self._tools)
         # Define a new graph
         workflow = StateGraph(State)
         workflow.add_node("agent", self.call_model)
@@ -74,11 +74,12 @@ def add_state_message(prompt, role : Literal["user", "assistant"] = "user"):
 if __name__ == "__main__":
     import streamlit as st
     st.set_page_config(page_title="GAIA", page_icon=":robot_face:")
-    agent = AgentGraph(model_string = "gpt-4o", tools = AGENT_TOOLS)
+    agent = AgentGraph(model_string = "gpt-4.1", tools = AGENT_TOOLS)
     if not st.session_state.get('state'):
         st.session_state.state = {"messages": [{"role": "system", "content": BASE_PROMPT_GAIA_BENCHMARK}]}
 
-    message = st.text_input("Scrivi un messaggio", value='')
+    message = st.text_input(label="User Message")
+
     if message:
         add_state_message(message)
         for event in agent.execution(st.session_state.state):
