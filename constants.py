@@ -6,7 +6,7 @@ from tools import (
     # math tools
     calculator_tool, sum, sub, multiply, divide, reverse_words, 
     # search tools
-    tavily_search_tool, google_serper_web_search,
+    tavily_search_tool, google_serper_web_search, custom_youtube_transcription_tool, 
     # multimodal tools
     describe_image_tool, extract_text_from_image, 
 )
@@ -35,7 +35,7 @@ AGENT_TOOLS = [
     calculator_tool, 
     sum, sub, multiply, divide, reverse_words,
     # search tools
-    tavily_search_tool, google_serper_web_search, 
+    tavily_search_tool, google_serper_web_search, custom_youtube_transcription_tool,
     # multimodal tools
     describe_image_tool, extract_text_from_image
 ]
