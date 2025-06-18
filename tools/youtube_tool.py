@@ -13,7 +13,7 @@ def custom_youtube_transcription_tool(video_url : str) -> str:
         str: the transcription of the YouTube video, or an error message if the transcription cannot be retrieved.
     """
     # Extract ID of video from URL
-    match = re.search(r"(?:v=|\/)([0-9A-Za-z_-]{11})", video_url)
+    match = re.search(r"(?:v=|\/)([0-9A-Za-z_-]{11})(&)(.*)", video_url)
     if not match:
         return "Invalid URL or if not found"
     video_id = match.group(1)
