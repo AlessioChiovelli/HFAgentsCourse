@@ -16,6 +16,8 @@ load_dotenv('.env')
 DATE_FORMAT = datetime.today().strftime('%Y-%m-%d')
 TODAY = datetime.today().strftime(DATE_FORMAT)
 
+DEBUG_AGENT_IN_CHAIN = os.environ.get("DEBUG_AGENT_IN_CHAIN", False)
+
 BASE_PROMPT_GAIA_BENCHMARK = f"""
 You are a general AI assistant. 
 I will ask you a question. 

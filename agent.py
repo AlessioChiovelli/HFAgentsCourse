@@ -6,7 +6,7 @@ from langgraph.graph.message import add_messages
 from typing import Annotated, Literal, TypedDict
 from langchain_core.language_models import BaseLanguageModel
 from langfuse import Langfuse
-import base64
+import os
 # from pprint import pprint
 # from datetime import datetime
 
@@ -14,7 +14,8 @@ from constants import (
     BASE_PROMPT_GAIA_BENCHMARK, # base system prompt
     # DATE_FORMAT, TODAY, # formatters
     AGENT_TOOLS, # tools
-    LANGFUSE_API_KEY, LANGFUSE_PUBLIC_KEY # tracing keys
+    LANGFUSE_API_KEY, LANGFUSE_PUBLIC_KEY, # tracing keys
+    DEBUG_AGENT_IN_CHAIN
 )
 
 class State(TypedDict): 
@@ -77,7 +78,7 @@ class AgentGraph:
         for event in self.app.stream(
                 state, 
                 stream_mode="values", 
-                debug=True
+                debug=DEBUG_AGENT_IN_CHAIN
             ):
                 # event["messages"][-1].pretty_print()
                 yield event
