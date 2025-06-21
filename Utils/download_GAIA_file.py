@@ -1,6 +1,8 @@
+import os
 from datasets import load_dataset, DownloadConfig
 
-#  ⚠️  GAIA ha uno script Python custom → trust_remote_code=True
+hf_token = os.environ.get("HF_TOKEN")
+
 ds = load_dataset(
         "gaia-benchmark/GAIA",
         name="2023_all",            # oppure 2023_all, 2023_level2, …
