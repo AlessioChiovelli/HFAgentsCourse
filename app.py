@@ -1,5 +1,6 @@
 import os
 import gradio as gr
+from time import sleep
 import requests
 import inspect
 import pandas as pd
@@ -97,6 +98,7 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
         try:
             submitted_answer = agent(question_text)
             answers_payload.append({"task_id": task_id, "submitted_answer": submitted_answer})
+            sleep(5)
             results_log.append({"Task ID": task_id, "Question": question_text, "Submitted Answer": submitted_answer})
         except Exception as e:
              print(f"Error running agent on task {task_id}: {e}")
