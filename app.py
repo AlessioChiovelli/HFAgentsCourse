@@ -108,7 +108,7 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
 
             answers_payload.append({"task_id": task_id, "submitted_answer": strip_final_answer_prefix(submitted_answer)})
             sleep(5)
-            results_log.append({"Task ID": task_id, "Question": question_text, "Submitted Answer": submitted_answer})
+            results_log.append({"Task ID": task_id, "Question": question_text, "Submitted Answer": strip_final_answer_prefix(submitted_answer)})
         except Exception as e:
              print(f"Error running agent on task {task_id}: {e}")
              results_log.append({"Task ID": task_id, "Question": question_text, "Submitted Answer": f"AGENT ERROR: {e}"})
