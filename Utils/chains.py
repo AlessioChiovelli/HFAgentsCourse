@@ -5,10 +5,13 @@ from langchain.chat_models import init_chat_model
 from typing import Literal
 from pydantic import BaseModel
 from typing import List, Literal, Union, Any
+import re
 
-from Utils.image_to_base_64 import image_to_base64
+from Utils import image_to_base64, extract_file_extension
 
 IMAGE_MIME_TYPES = Literal['image/png', 'image/jpeg', 'image/gif', 'image/webp']
+AUDIO_MIME_TYPES = Literal[ "audio/mp3", "audio/wav", "audio/flac","audio/aac", "audio/ogg"]
+
 class TextContent(BaseModel):
     type: Literal["text"] = "text"
     text: str
@@ -25,12 +28,18 @@ class Base64ImageContent(BaseModel):
     mime_type: IMAGE_MIME_TYPES = "image/png"
     data: str
 
+class Base64AudioContent(BaseModel):
+    type: Literal["audio"] = "audio"
+    source_type: Literal["base64"] = "base64"
+    mime_type: AUDIO_MIME_TYPES = "audio/mp3"
+    data: str
+
 class UrlImageContent(BaseModel):
     type: Literal["image"] = "image"
     source_type: Literal["url"] = "url"
     url: str
 
-Content = Union[TextContent, TextContent, FileContent, Base64ImageContent, UrlImageContent]
+Content = Union[TextContent, TextContent, FileContent, Base64ImageContent, Base64AudioContent, UrlImageContent]
 ROLES_PROMPTS = Literal['user', 'system', 'assistant']
 
 class Message(BaseModel):

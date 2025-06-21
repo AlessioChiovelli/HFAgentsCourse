@@ -8,7 +8,7 @@ from tools import (
     # search tools
     tavily_search_tool, google_serper_web_search, custom_youtube_transcription_tool, 
     # multimodal tools
-    describe_image_tool, extract_text_from_image, 
+    describe_image_tool, extract_text_from_image_tool, summarize_audio_content_tool
 )
 
 load_dotenv('.env')
@@ -37,7 +37,7 @@ AGENT_TOOLS = [
     # search tools
     tavily_search_tool, google_serper_web_search, custom_youtube_transcription_tool,
     # multimodal tools
-    describe_image_tool, extract_text_from_image
+    describe_image_tool, extract_text_from_image_tool, summarize_audio_content_tool
 ]
 
 LANGFUSE_API_KEY = os.getenv("LANGFUSE_API_KEY")
