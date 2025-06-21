@@ -79,7 +79,7 @@ class AgentGraph:
                 stream_mode="values", 
                 debug=True
             ):
-                event["messages"][-1].pretty_print()
+                # event["messages"][-1].pretty_print()
                 yield event
 
 def add_state_message(prompt, role : Literal["user", "assistant"] = "user"):

@@ -90,7 +90,7 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
         print(item)
         print(50 * '*')
         print(3 * '\n')
-        if file_name and file_path:
+        if file_name or file_path:
             question_text += f" You can access the file {file_name} at path {file_path} to answer the question"
         if not task_id or question_text is None:
             print(f"Skipping item with missing task_id or question: {item}")

@@ -19,7 +19,7 @@ TODAY = datetime.today().strftime(DATE_FORMAT)
 BASE_PROMPT_GAIA_BENCHMARK = f"""
 You are a general AI assistant. 
 I will ask you a question. 
-Report your thoughts, and finish your answer with the following template: 
+Report your answer with the following template: 
 FINAL ANSWER: [YOUR FINAL ANSWER]. 
 YOUR FINAL ANSWER should be a number OR as few words as possible OR a comma separated list of numbers and/or strings. 
 If you are asked for a number, don't use comma to write your number neither use units such as $ or percent sign unless specified otherwise. 
