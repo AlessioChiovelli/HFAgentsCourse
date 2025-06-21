@@ -1,4 +1,4 @@
-title: Template Final Assignment
+title: Alessio Chiovelli Template Final Assignment
 emoji: 🕵🏻‍♂️
 colorFrom: indigo
 colorTo: indigo
