@@ -2,6 +2,7 @@ import os
 import gradio as gr
 from time import sleep
 import requests
+import re
 import inspect
 import pandas as pd
 
@@ -24,6 +25,9 @@ DEFAULT_API_URL = "https://agents-course-unit4-scoring.hf.space"
 #         fixed_answer = AgentGraph(question)
 #         print(f"Agent returning fixed answer: {fixed_answer}")
 #         return fixed_answer
+
+def strip_final_answer_prefix(s: str) -> str:
+    return re.sub(r"FINAL ANSWER:\s*", "", s, flags=re.IGNORECASE).strip()
 
 def run_and_submit_all( profile: gr.OAuthProfile | None):
     """
@@ -101,7 +105,8 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
             continue
         try:
             submitted_answer = agent(question_text)
-            answers_payload.append({"task_id": task_id, "submitted_answer": submitted_answer})
+
+            answers_payload.append({"task_id": task_id, "submitted_answer": strip_final_answer_prefix(submitted_answer)})
             sleep(5)
             results_log.append({"Task ID": task_id, "Question": question_text, "Submitted Answer": submitted_answer})
         except Exception as e:
