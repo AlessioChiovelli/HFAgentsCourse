@@ -1,12 +1,10 @@
----
-title: HuggingfaceAgentCourse
-emoji: 💬
-colorFrom: yellow
-colorTo: purple
+title: Template Final Assignment
+emoji: 🕵🏻‍♂️
+colorFrom: indigo
+colorTo: indigo
 sdk: gradio
-sdk_version: 5.0.1
+sdk_version: 5.25.2
 app_file: app.py
 pinned: false
----
-
-An example chatbot using [Gradio](https://gradio.app), [`huggingface_hub`](https://huggingface.co/docs/huggingface_hub/v0.22.2/en/index), and the [Hugging Face Inference API](https://huggingface.co/docs/api-inference/index).
+hf_oauth: true
+hf_oauth_expiration_minutes: 480
