@@ -6,7 +6,7 @@ import inspect
 import pandas as pd
 
 from agent import AgentGraph as Alfred
-# from Utils import save_results_to_csv
+from Utils import get_file_path_by_task_id
 
 # (Keep Constants as is)
 # --- Constants ---
@@ -91,7 +91,7 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
         print(50 * '*')
         print(3 * '\n')
         if file_name or file_path:
-            question_text += f" You can access the file {file_name} at path {file_path} to answer the question"
+            question_text += f"You can access the file {file_name} at path '{get_file_path_by_task_id(task_id)}' to answer the question"
         if not task_id or question_text is None:
             print(f"Skipping item with missing task_id or question: {item}")
             continue

@@ -12,8 +12,10 @@ from Utils.chains import (
     Base64ImageContent, Base64AudioContent, UrlImageContent, 
     Message, Content, ROLES_PROMPTS, IMAGE_MIME_TYPES
 )
+from Utils.download_GAIA_file import get_file_path_by_task_id
 
 __all__ = [ 
+    'get_file_path_by_task_id',
     'save_results_to_csv', 
     'bytes_to_base64', 
     'open_file_bytes', 
