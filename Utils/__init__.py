@@ -5,6 +5,7 @@ from Utils.open_file_bytes import open_file_bytes
 from Utils.bytes_to_base64 import bytes_to_base64
 from Utils.extract_file_extension import extract_file_extension
 from Utils.get_audio_mime_type_from_audio_file_path import get_audio_mime_type_from_audio_file_path
+from Utils.save_file import save_results_to_csv
 from Utils.chains import (
     get_chain, execute_chain,
     TextContent, FileContent, 
@@ -13,6 +14,7 @@ from Utils.chains import (
 )
 
 __all__ = [ 
+    'save_results_to_csv', 
     'bytes_to_base64', 
     'open_file_bytes', 
     'extract_file_extension', 

@@ -4,20 +4,25 @@ import requests
 import inspect
 import pandas as pd
 
+from agent import AgentGraph as Alfred
+# from Utils import save_results_to_csv
+
 # (Keep Constants as is)
 # --- Constants ---
 DEFAULT_API_URL = "https://agents-course-unit4-scoring.hf.space"
 
 # --- Basic Agent Definition ---
 # ----- THIS IS WERE YOU CAN BUILD WHAT YOU WANT ------
-class Alfred:
-    def __init__(self):
-        print("Alfred initialized.")
-    def __call__(self, question: str) -> str:
-        print(f"Agent received question (first 50 chars): {question[:50]}...")
-        fixed_answer = "This is a default answer."
-        print(f"Agent returning fixed answer: {fixed_answer}")
-        return fixed_answer
+# class Alfred:
+#     def __init__(self):
+#         self.agent = AgentGraph()
+    
+#     def __call__(self, question: str) -> str:
+#         print(f"Agent received question (first 50 chars): {question[:50]}...")
+#         # fixed_answer = "This is a default answer."
+#         fixed_answer = AgentGraph(question)
+#         print(f"Agent returning fixed answer: {fixed_answer}")
+#         return fixed_answer
 
 def run_and_submit_all( profile: gr.OAuthProfile | None):
     """
@@ -73,9 +78,19 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
     results_log = []
     answers_payload = []
     print(f"Running agent on {len(questions_data)} questions...")
+    print(100 * '=')
+    print(3 * '\n')
     for item in questions_data:
         task_id = item.get("task_id")
         question_text = item.get("question")
+        file_name = item.get('file_name')
+        file_path = item.get('file_path')
+        print(50 * '*')
+        print(item)
+        print(50 * '*')
+        print(3 * '\n')
+        if file_name and file_path:
+            question_text += f" You can access the file {file_name} at path {file_path} to answer the question"
         if not task_id or question_text is None:
             print(f"Skipping item with missing task_id or question: {item}")
             continue
@@ -163,11 +178,12 @@ with gr.Blocks() as demo:
     status_output = gr.Textbox(label="Run Status / Submission Result", lines=5, interactive=False)
     # Removed max_rows=10 from DataFrame constructor
     results_table = gr.DataFrame(label="Questions and Agent Answers", wrap=True)
-
+    # download_button = gr.DownloadButton(label="Scarica risultati", value=None, file_name="risultati.csv")
     run_button.click(
         fn=run_and_submit_all,
         outputs=[status_output, results_table]
     )
+
 
 if __name__ == "__main__":
     print("\n" + "-"*30 + " App Starting " + "-"*30)

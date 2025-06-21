@@ -58,6 +58,20 @@ class AgentGraph:
         response = self._model.invoke(messages) 
         # We return a list, because this will get added to the existing list
         return {"messages": [response]}
+    
+    def __call__(self, query : str):# calling the graph of the agent
+        # messages = [{"role": "user", "content": query}]
+        state = {
+            "messages": [
+                {"role": "system", "content": BASE_PROMPT_GAIA_BENCHMARK},
+                {"role": "user", "content": query},
+            ]
+        }
+        agent_responses = [agent_responses for agent_responses in self.execution(state)]
+        return agent_responses[-1]['messages'][-1].content
+
+
+    # ({"messages": messages})
 
     def execution(self, state : dict | None):
         for event in self.app.stream(
