@@ -3,19 +3,21 @@ from datasets import load_dataset, DownloadConfig
 
 hf_token = os.environ.get("HF_TOKEN")
 
-ds = load_dataset(
+def get_file_path_by_task_id(task_id: str) -> str:
+    # Carica solo lo split richiesto, non tutto all'avvio
+    ds = load_dataset(
         "gaia-benchmark/GAIA",
-        name="2023_all",            # oppure 2023_all, 2023_level2, …
+        name="2023_all",    # oppure altri split
         split="validation",
-        # trust_remote_code=True,        # esegue GAIA.py e usa il DownloadManager
-        download_config=DownloadConfig(
-            resume_download=False      # evita path “fantasma”
-        ),
-        cache_dir="~/.cache/hf_gaia",   # dove vuoi tu
-        token=True
-)
-ds_df = ds.to_pandas()
-
-def get_file_path_by_task_id(task_id : str) -> str:
-    row = ds_df[ds_df['task_id'] == '99c9cc74-fdc8-46c6-8f8d-3ce2d3bfeea3'].to_dict() or {}
-    return row.get("file_path", "")
+        download_config=DownloadConfig(resume_download=False),
+        cache_dir="~/.cache/hf_gaia",
+        token=hf_token      # <-- usa il token dal secret!
+    )
+    # Filtra la riga per task_id
+    filtered = ds.filter(lambda x: x["task_id"] == task_id)
+    if len(filtered) == 0:
+        return ""
+    file_path = filtered[0].get("file_path", "")
+    # Scarica effettivamente il file solo ora se necessario (es: con .download_and_prepare() o usando file_path)
+    # Se serve restituire il path locale, qui serve implementare il download (se il file_path è solo url o id)
+    return file_path
