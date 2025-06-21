@@ -94,6 +94,7 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
             try:
                 question_text += f"You can access the file {file_name} at path '{get_file_path_by_task_id(task_id)}' to answer the question"
             except Exception as e:
+                print(f'Could not download the file due to Error {e}')
                 question_text = question_text
         if not task_id or question_text is None:
             print(f"Skipping item with missing task_id or question: {item}")
