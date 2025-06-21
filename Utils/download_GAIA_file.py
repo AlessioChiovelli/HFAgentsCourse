@@ -7,7 +7,7 @@ ds = load_dataset(
         "gaia-benchmark/GAIA",
         name="2023_all",            # oppure 2023_all, 2023_level2, …
         split="validation",
-        trust_remote_code=True,        # esegue GAIA.py e usa il DownloadManager
+        # trust_remote_code=True,        # esegue GAIA.py e usa il DownloadManager
         download_config=DownloadConfig(
             resume_download=False      # evita path “fantasma”
         ),
